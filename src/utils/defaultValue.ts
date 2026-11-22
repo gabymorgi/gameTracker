@@ -5,11 +5,11 @@ export const defaultNewGame = {
   start: new Date(),
   end: new Date(),
   tags: [],
-  state: 'Playing',
+  state: $Enums.GameState.PLAYING,
   playedTime: 0,
   obtainedAchievements: 0,
   totalAchievements: 0,
-  platform: 'PC',
+  platform: $Enums.Platform.PC,
 }
 
 export const defaultNewBookChangelog = {
