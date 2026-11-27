@@ -3,7 +3,7 @@ import { CustomHandler } from "../../types";
 const ostsHandler: CustomHandler<"games/getOsts"> = async (prisma) => {
   const games = await prisma.game.findMany({
     where: {
-      ost: { not: null },
+      AND: [{ ost: { not: null } }, { ost: { not: "" } }],
     },
     orderBy: [{ mark: "desc" }, { id: "asc" }],
     select: {
