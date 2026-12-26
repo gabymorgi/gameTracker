@@ -32,6 +32,10 @@ type SteamAchievementsInfo = {
   total: number;
 };
 
+const ignoredGameIds = [
+  404790, // Godot
+];
+
 async function getRecentlyPlayedGames(): Promise<SteamRecentlyPlayedGame[]> {
   const API_KEY = process.env.VITE_STEAM_API_KEY;
   const USER_ID = process.env.VITE_STEAM_USER_ID;
@@ -48,7 +52,8 @@ async function getRecentlyPlayedGames(): Promise<SteamRecentlyPlayedGame[]> {
   const response = await fetch(url);
   const data = await response.json();
 
-  return data.response.games || [];
+  const games = (data.response.games || []) as SteamRecentlyPlayedGame[];
+  return games.filter((game) => !ignoredGameIds.includes(game.appid));
 }
 
 async function getSteamAchievements(
